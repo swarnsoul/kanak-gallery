@@ -417,7 +417,8 @@ button,a,.chip,.under,.x,.toggle button,.arrows button,.nav #currency,.nav .icon
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .nav .logo:hover{opacity:.76}
 .nav .icon,.nav .search{border-radius:99px}
-.nav .bag{padding:0 10px;border-radius:99px}
+.nav .bag{width:auto;min-width:34px;padding:0 10px;gap:6px;border-radius:99px}
+.nav .bag svg,.nav .icon svg,.nav .search svg{flex-shrink:0}
 .nav .links>a::before,.nav .links>button::before{transition:width .28s cubic-bezier(.22,.68,.36,1),opacity .22s ease}
 .big{border-radius:4px;min-height:56px}
 .big:active:not(:disabled){transform:scale(.985);box-shadow:none}
@@ -455,8 +456,8 @@ html[data-theme=light] .arrows button{background:rgba(250,248,243,.8);border-col
   .row:hover h3,.row:hover>span.mono{color:var(--accent)}
   .row:hover .art{transform:scale(1.018)}
 }
-@media (max-width:820px){.nav .bag{padding:0 6px}}
-@media (max-width:380px){.nav .bag{padding:0 4px}}
+@media (max-width:820px){.nav .bag{width:auto;min-width:34px;padding:0 6px;gap:5px}}
+@media (max-width:380px){.nav .bag{width:auto;min-width:30px;padding:0 4px;gap:4px}}
 </style>
 </head>
 <body>
