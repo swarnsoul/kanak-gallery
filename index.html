@@ -4277,5 +4277,61 @@ three/build/three.module.js:
 */
 
 </script>
+<!-- WhatsApp ordering -->
+<style>
+.wa{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;padding:0 18px;border:1px solid var(--mute);background:none;font:500 16px/1.2 var(--body);color:var(--ink);text-decoration:none;cursor:pointer}
+.wa:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<script>
+(() => {
+  const WHATSAPP = '918393857351';
+  if (!/^\d{8,15}$/.test(WHATSAPP)) return;
+  const link = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+  const clean = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+
+  // button on each painting page
+  function addAsk() {
+    const buy = document.querySelector('#buy'), title = clean(document.querySelector('.work h1'));
+    if (!buy || !title || !buy.children.length || buy.querySelector('.wa')) return;
+    const a = document.createElement('a');
+    a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ask on WhatsApp';
+    a.href = link(buy.querySelector('#add')
+      ? `Hello Kanak, I saw your artwork "${title}" on Swarnsoul and I would like to know more about it.\n\nIs it still available? Please tell me the size, the price and the delivery cost.\n\nMy delivery city and country: `
+      : `Hello Kanak, I saw your artwork "${title}" on Swarnsoul. I would like to ask about a commission in the same style.\n\nWhat I have in mind: `);
+    buy.append(a);
+  }
+
+  // button in the order and message form
+  function addSend() {
+    const form = document.querySelector('#write');
+    if (!form || form.querySelector('.wa')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'wa'; b.textContent = 'Send on WhatsApp';
+    b.onclick = () => {
+      const val = n => form.elements[n] ? form.elements[n].value.trim() : '';
+      const order = !!form.elements.delivery, err = document.querySelector('#werr');
+      const empty = ['name', order ? 'delivery' : 'message'].filter(n => !val(n));
+      ['name', 'email', 'delivery', 'message'].forEach(n => form.elements[n] && form.elements[n].removeAttribute('aria-invalid'));
+      if (err) err.textContent = empty.length ? 'Please fill in the marked boxes.' : '';
+      if (empty.length) { empty.forEach(n => form.elements[n].setAttribute('aria-invalid', 'true')); form.elements[empty[0]].focus(); return; }
+      const works = [...document.querySelectorAll('.olist > div')].map(d => {
+        const small = clean(d.querySelector('small')), name = clean(d.querySelector('p'));
+        return '• ' + (small ? name.slice(0, name.length - small.length).trim() + ' (' + small + ')' : name);
+      });
+      const details = [['Name', 'name'], ['Deliver to', 'delivery'], ['Phone', 'phone'], ['Email', 'email'], ['Note', 'message']]
+        .filter(([, n]) => val(n)).map(([t, n]) => t + ': ' + val(n)).join('\n');
+      const text = order
+        ? `Hello Kanak, I would like to order from Swarnsoul:\n\n${works.join('\n')}\n\n${details}\n\nPlease send me the price, size and delivery cost. I would also like to know more about ${works.length > 1 ? 'these works' : 'this work'}.`
+        : `Hello Kanak, I am ${val('name')}. I am writing about: ${clean(document.querySelector('.box h2'))}.\n\n${val('message')}`;
+      window.open(link(text), '_blank', 'noopener');
+    };
+    form.append(b);
+  }
+
+  const run = () => { addAsk(); addSend(); };
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+</script>
 </body>
 </html>
