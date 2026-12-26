@@ -477,6 +477,21 @@ html[data-theme=light] .hang .art{box-shadow:0 16px 32px rgba(20,18,14,.2),0 4px
   pointer-events:none;
 }
 .hang:hover::before{filter:drop-shadow(0 3px 5px rgba(0,0,0,.5)) brightness(1.08)}
+
+/* keep collection footer text cleanly above mobile toggle pill */
+@media (max-width:820px){
+  main{padding-top:64px}
+  .line{height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:460px}
+  .lineinfo{bottom:106px;left:16px;right:16px}
+  .lineinfo h2{font-size:clamp(18px,5vw,26px);line-height:1.15}
+  .linefoot{bottom:70px;left:16px;right:16px;gap:8px;font-size:12px}
+  .linefoot .mono{font-size:11px;letter-spacing:.02em}
+  .toggle{bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){
+  .linefoot #lhint{font-size:10.5px}
+  .sway i{width:28px}
+}
 </style>
 </head>
 <body>
